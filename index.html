@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>顧客・契約管理 - 冨田マテックス</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>顧客・契約管理システム</h1>
+    <p>冨田マテックス</p>
+  </header>
+
+  <!-- タブ -->
+  <nav class="tabs">
+    <button class="tab active" onclick="switchTab('customers')">顧客管理</button>
+    <button class="tab" onclick="switchTab('contracts')">契約管理</button>
+  </nav>
+
+  <main>
+
+    <!-- ========== 顧客管理タブ ========== -->
+    <section id="tab-customers">
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="会社名・担当者名で検索..." oninput="renderCustomers()">
+        <button onclick="openCustomerModal()">＋ 新規登録</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>会社名</th>
+            <th>担当者名</th>
+            <th>電話番号</th>
+            <th>メールアドレス</th>
+            <th>備考</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="customerTableBody"></tbody>
+      </table>
+      <p id="emptyCustomers" class="empty-msg">顧客データがありません。新規登録してください。</p>
+    </section>
+
+    <!-- ========== 契約管理タブ ========== -->
+    <section id="tab-contracts" style="display:none;">
+      <div class="search-bar">
+        <input type="text" id="contractSearchInput" placeholder="会社名・契約名で検索..." oninput="renderContracts()">
+        <button onclick="openContractModal()">＋ 契約登録</button>
+      </div>
+
+      <!-- アラートバナー -->
+      <div id="alertBanner" class="alert-banner" style="display:none;"></div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>顧客名</th>
+            <th>契約名</th>
+            <th>契約開始日</th>
+            <th>契約終了日</th>
+            <th>更新日</th>
+            <th>ステータス</th>
+            <th>契約書</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="contractTableBody"></tbody>
+      </table>
+      <p id="emptyContracts" class="empty-msg">契約データがありません。契約登録してください。</p>
+    </section>
+
+  </main>
+
+  <!-- ========== 顧客モーダル ========== -->
+  <div id="customerModal" class="modal hidden">
+    <div class="modal-content">
+      <h2 id="customerModalTitle">顧客登録</h2>
+      <form id="customerForm" onsubmit="saveCustomer(event)">
+        <input type="hidden" id="editCustomerId">
+        <label>会社名 <span class="required">*</span></label>
+        <input type="text" id="company" required placeholder="例：株式会社〇〇">
+        <label>担当者名 <span class="required">*</span></label>
+        <input type="text" id="contact" required placeholder="例：山田 太郎">
+        <label>電話番号</label>
+        <input type="tel" id="phone" placeholder="例：03-1234-5678">
+        <label>メールアドレス</label>
+        <input type="email" id="email" placeholder="例：yamada@example.com">
+        <label>備考</label>
+        <textarea id="notes" rows="3" placeholder="メモを入力..."></textarea>
+        <div class="modal-buttons">
+          <button type="submit">保存</button>
+          <button type="button" onclick="closeCustomerModal()">キャンセル</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== 契約モーダル ========== -->
+  <div id="contractModal" class="modal hidden">
+    <div class="modal-content wide">
+      <h2 id="contractModalTitle">契約登録</h2>
+      <form id="contractForm" onsubmit="saveContract(event)">
+        <input type="hidden" id="editContractId">
+
+        <label>顧客 <span class="required">*</span></label>
+        <select id="contractCustomer" required>
+          <option value="">顧客を選択してください</option>
+        </select>
+
+        <label>契約名 <span class="required">*</span></label>
+        <input type="text" id="contractName" required placeholder="例：保守サービス契約">
+
+        <div class="date-row">
+          <div>
+            <label>契約開始日 <span class="required">*</span></label>
+            <input type="date" id="startDate" required>
+          </div>
+          <div>
+            <label>契約終了日 <span class="required">*</span></label>
+            <input type="date" id="endDate" required>
+          </div>
+          <div>
+            <label>更新日</label>
+            <input type="date" id="renewalDate">
+          </div>
+        </div>
+
+        <label>契約書画像（任意）</label>
+        <input type="file" id="contractImage" accept="image/*,.pdf">
+        <div id="imagePreview" class="image-preview"></div>
+
+        <label>備考</label>
+        <textarea id="contractNotes" rows="3" placeholder="メモを入力..."></textarea>
+
+        <div class="modal-buttons">
+          <button type="submit">保存</button>
+          <button type="button" onclick="closeContractModal()">キャンセル</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 画像拡大表示モーダル -->
+  <div id="imageModal" class="modal hidden" onclick="closeImageModal()">
+    <div class="image-modal-content">
+      <img id="imageModalImg" src="" alt="契約書">
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

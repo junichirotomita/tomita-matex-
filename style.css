@@ -1,0 +1,277 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', 'Meiryo', sans-serif;
+  background: #f4f6f9;
+  color: #333;
+}
+
+header {
+  background: #1a4f8a;
+  color: white;
+  padding: 20px 40px;
+}
+
+header h1 { font-size: 1.6rem; }
+header p { font-size: 0.9rem; opacity: 0.8; margin-top: 4px; }
+
+/* タブ */
+.tabs {
+  background: #163f6e;
+  display: flex;
+  padding: 0 40px;
+}
+
+.tab {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.6);
+  padding: 14px 24px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+}
+
+.tab.active {
+  color: white;
+  border-bottom: 3px solid #f0a500;
+}
+
+.tab:hover { color: white; }
+
+main {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.search-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+.search-bar button {
+  padding: 10px 20px;
+  background: #1a4f8a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.search-bar button:hover { background: #163f6e; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+thead { background: #1a4f8a; color: white; }
+
+th, td {
+  padding: 12px 14px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+tbody tr:nth-child(even) { background: #f9fafb; }
+tbody tr:hover { background: #eef3fb; }
+
+.btn-edit {
+  background: #f0a500;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-right: 4px;
+  font-size: 0.85rem;
+}
+
+.btn-delete {
+  background: #e03e3e;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-edit:hover { background: #d4920a; }
+.btn-delete:hover { background: #c03030; }
+
+.btn-image {
+  background: #1a4f8a;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.btn-image:hover { background: #163f6e; }
+
+/* ステータスバッジ */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.badge-danger  { background: #fde8e8; color: #c03030; }
+.badge-warning { background: #fff4e0; color: #b07000; }
+.badge-ok      { background: #e6f4ea; color: #2a7a3b; }
+
+/* アラートバナー */
+.alert-banner {
+  background: #fff4e0;
+  border: 1px solid #f0a500;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin-bottom: 16px;
+  font-size: 0.95rem;
+  color: #7a5000;
+}
+
+.empty-msg {
+  display: none;
+  text-align: center;
+  color: #888;
+  margin-top: 20px;
+}
+
+/* モーダル */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal.hidden { display: none; }
+
+.modal-content {
+  background: white;
+  border-radius: 10px;
+  padding: 32px;
+  width: 480px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content.wide { width: 620px; }
+
+.modal-content h2 { margin-bottom: 20px; color: #1a4f8a; }
+
+.modal-content label {
+  display: block;
+  margin-top: 14px;
+  margin-bottom: 4px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="tel"],
+.modal-content input[type="email"],
+.modal-content input[type="date"],
+.modal-content select,
+.modal-content textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.date-row {
+  display: flex;
+  gap: 12px;
+}
+
+.date-row > div { flex: 1; }
+
+.required { color: #e03e3e; }
+
+.image-preview {
+  margin-top: 10px;
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  justify-content: flex-end;
+}
+
+.modal-buttons button[type="submit"] {
+  background: #1a4f8a;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.modal-buttons button[type="button"] {
+  background: #ccc;
+  color: #333;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.modal-buttons button:hover { opacity: 0.85; }
+
+/* 画像拡大モーダル */
+.image-modal-content {
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-modal-content img {
+  max-width: 100%;
+  max-height: 90vh;
+  border-radius: 8px;
+}
